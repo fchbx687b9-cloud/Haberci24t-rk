@@ -1,0 +1,20 @@
+// Sayfa açıldığında konsola bilgi ver
+console.log("HaberTürk 24 sitesi başarıyla yüklendi!");
+
+// Menü bağlantılarına tıklama bildirimi
+document.addEventListener("DOMContentLoaded", () => {
+  const links = document.querySelectorAll("nav a");
+
+  links.forEach(link => {
+    link.addEventListener("click", (e) => {
+      console.log(`Tıklandı: ${e.target.textContent}`);
+    });
+  });
+
+  // "Devamını Oku" butonlarına animasyon ekle
+  const buttons = document.querySelectorAll(".btn");
+  buttons.forEach(btn => {
+    btn.addEventListener("mouseenter", () => btn.style.transform = "scale(1.05)");
+    btn.addEventListener("mouseleave", () => btn.style.transform = "scale(1)");
+  });
+});
